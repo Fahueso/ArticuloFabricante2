@@ -8,6 +8,7 @@ public class CategoriaDAO implements InterfazDAO{
         return null;
     }
 
+
     @Override
     public Object obtenerPorId(int id) {
         return null;
