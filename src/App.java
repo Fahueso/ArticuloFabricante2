@@ -48,8 +48,8 @@ public class App {
         // ---------------------------------------------------------
         System.out.println("\n--- INSERTANDO ARTÍCULOS ---");
 
-        Articulo a1 = new Articulo(1, "Televisor 4K", 499, fabricanteDAO.obtenerPorId(1));
-        Articulo a2 = new Articulo(2, "Smartphone", 899, fabricanteDAO.obtenerPorId(2));
+        Articulo a1 = new Articulo(1, "Televisor 4K", 499, true,fabricanteDAO.obtenerPorId(1));
+        Articulo a2 = new Articulo(2, "Smartphone", 899, true,fabricanteDAO.obtenerPorId(2));
 
         articuloDAO.insertar(a1);
         articuloDAO.insertar(a2);

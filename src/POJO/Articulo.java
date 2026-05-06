@@ -7,17 +7,27 @@ public class Articulo {
     private int idArticulo;
     private String nombre;
     private int precio;
+    private boolean activo;
     private Fabricante Fabricante;
     private ArrayList<Pieza> piezas = new ArrayList<>();
 
     // Constructor
 
 
-    public Articulo(int idArticulo, String nombre, int precio, Fabricante fabricante) {
+    public Articulo(int idArticulo, String nombre, int precio, boolean activo, Fabricante fabricante) {
         this.idArticulo = idArticulo;
         this.nombre = nombre;
         this.precio = precio;
+        this.activo = activo;
         Fabricante = fabricante;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 
     public ArrayList<Pieza> getPiezas() {
@@ -67,6 +77,7 @@ public class Articulo {
                 "idArticulo=" + idArticulo +
                 ", nombre='" + nombre + '\'' +
                 ", precio=" + precio +
+                ", activo=" + activo +
                 ", Fabricante=" + Fabricante +
                 ", piezas=" + piezas +
                 '}';

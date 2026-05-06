@@ -9,7 +9,7 @@ public class ConexionBD {
     // 1. Definimos los datos de conexión granulares como constantes de clase
 
     private static final String HOST = "localhost:3306";
-    private static final String DB_NAME = "introbd";
+    private static final String DB_NAME = "prueba";
     private static final String USUARIO = "alumno";
     private static final String PASSWORD = "alumno";
 
