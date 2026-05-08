@@ -1,7 +1,7 @@
 package DAO;
 
 import POJO.Categoria;
-import POJO.Fabricante;
+
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -45,7 +45,7 @@ public class CategoriaDAO implements InterfazDAO<Categoria> {
     @Override
     public Categoria obtenerPorId(int id) {
         Categoria a = null;
-        String sql = "SELECT f.id_fabricante,  f.nombre FROM fabricantes f where f.id_fabricante=?";
+        String sql = "SELECT c.id_categoria,  f.nombre FROM categorias c where c.id_categoria=?";
         // Abrimos la tubería en el propio DAO mediante nuestra clase de apoyo DAO.ConexionBD
         try (PreparedStatement pstmt = con.prepareStatement(sql))
         {
@@ -55,21 +55,21 @@ public class CategoriaDAO implements InterfazDAO<Categoria> {
                     // Traducimos de Relacional a Orientado a Objetos (Mapeo)
                     a = new Categoria(
 
-                            rs.getInt("id_fabricante"),
+                            rs.getInt("id_categoria"),
                             rs.getString("nombre")
                     );
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Error al obtener el fabricante con id : " +id + " " + e.getMessage());
+            System.err.println("Error al obtener La categoria con id : " +id + " " + e.getMessage());
         }
         return a;
     }
 
     @Override
     public Categoria obtenerPorNombre(String nombre) {
-        Fabricante a = null;
-        String sql = "SELECT f.id_fabricante,  f.nombre FROM fabricantes f  where  f.nombre=?";
+        Categoria c = null;
+        String sql = "SELECT c.id_categoria,  f.nombre FROM categorica c  where  c.nombre=?";
         // Abrimos la tubería en el propio DAO mediante nuestra clase de apoyo DAO.ConexionBD
         try (PreparedStatement pstmt = con.prepareStatement(sql))
         {
@@ -77,26 +77,26 @@ public class CategoriaDAO implements InterfazDAO<Categoria> {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     // Traducimos de Relacional a Orientado a Objetos (Mapeo)
-                    a = new Categoria(
+                    c = new Categoria(
 
-                            rs.getInt("id_fabricante"),
+                            rs.getInt("id_categoria"),
                             rs.getString("nombre")
                     );
                 }
             }
         } catch (SQLException e) {
-            System.err.println("Error al obtener el fabricante con nombre : " +nombre + " " + e.getMessage());
+            System.err.println("Error al obtener la categoria con nombre : " +nombre + " " + e.getMessage());
         }
-        return a;
+        return c;
     }
 
     @Override
     public boolean insertar(Categoria categoria) {
-        String sql = "INSERT INTO fabricantes (id_fabricante, nombre) VALUES (?, ?)";
+        String sql = "INSERT INTO categorias (id_categoria, nombre) VALUES (?, ?)";
 
         try (PreparedStatement pstmt = con.prepareStatement(sql)) {
 
-            pstmt.setInt(1, categoria.getId_fab());
+            pstmt.setInt(1, categoria.getId_categoria());
             pstmt.setString(2, categoria.getNombre());
 
 
@@ -109,12 +109,12 @@ public class CategoriaDAO implements InterfazDAO<Categoria> {
 
     @Override
     public boolean actualizar(Categoria categoria) {
-        String sql = "UPDATE fabricantes SET nombre=? WHERE id_fabricante=?";
+        String sql = "UPDATE categorias SET nombre=? WHERE id_categoria=?";
 
         try (PreparedStatement pstmt = con.prepareStatement(sql)) {
 
             pstmt.setString(1, categoria.getNombre());
-            pstmt.setInt(2, categoria.getId_fab());
+            pstmt.setInt(2, categoria.getId_categoria());
 
 
 
@@ -127,7 +127,7 @@ public class CategoriaDAO implements InterfazDAO<Categoria> {
 
     @Override
     public boolean eliminar(int id){
-        String sql = "DELETE FROM fabricantes WHERE id_fabricante = ?";
+        String sql = "DELETE FROM categorias WHERE id_categoria = ?";
 
         try(PreparedStatement pstmt = con.prepareStatement(sql)){
 
@@ -135,7 +135,7 @@ public class CategoriaDAO implements InterfazDAO<Categoria> {
             return pstmt.executeUpdate() > 0;
 
         }catch (SQLException e){
-            System.out.println("Error al eliminar el fabricante con id " + id + " " + e.getMessage());
+            System.out.println("Error al eliminar la categoría con id " + id + " " + e.getMessage());
             return  false;
         }
 
